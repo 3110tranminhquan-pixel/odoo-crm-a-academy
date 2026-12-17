@@ -69,6 +69,24 @@ Thứ tự: **To Do → Assigned → In Progress → Review → Test → Done**
 
 Mỗi task Jira phải có: mô tả, người làm (Assignee), người tạo (Reporter), nhãn (Labels: `W1`…`W8`, `MF-01`…`MF-07`) và **comment** ghi kết quả + link PR.
 
+### 1.6 Quy tắc đặt tên task, commit, Pull Request
+
+Tên task Jira: **`<HẠNG MỤC> <MÃ LUỒNG> – <Nội dung>`**. Số tuần không ghi vào tên (đã có sprint và nhãn `W1`…`W8`).
+
+| Hạng mục | Dùng cho | Ví dụ |
+|---|---|---|
+| `SETUP` | Khởi tạo repo, môi trường | `SETUP – Khởi tạo repository và môi trường Docker` |
+| `SRS` | Phân tích hiện trạng, yêu cầu (tuần 1) | `SRS MF-03 – Phân tích hiện trạng luồng Quản lý pipeline và giai đoạn cơ hội` |
+| `DESIGN` | Đặc tả chi tiết, sơ đồ, thiết kế dữ liệu (tuần 2) | `DESIGN MF-03 – Đặc tả chi tiết, sơ đồ, thiết kế dữ liệu và test case` |
+| `DEV` | Lập trình (tuần 3–5) | `DEV MF-03 – Xây dựng field, view, dữ liệu cấu hình và ACL` |
+| `TEST` | Kiểm thử (tuần 6) | `TEST MF-03 – Kiểm thử chức năng, kiểm thử chéo và sửa lỗi` |
+| `DOC` | Tài liệu, hướng dẫn, video (tuần 7) | `DOC MF-03 – Hoàn thiện tài liệu, hướng dẫn sử dụng và video demo` |
+| `RELEASE` | Kiểm tra bản phát hành, demo (tuần 8) | `RELEASE MF-03 – Kiểm tra bản phát hành, slide và kịch bản demo` |
+| `AI` | Phần AI-01, AI-02 | `AI – Khảo sát dữ liệu AI-01, AI-02 và dự thảo quyết định G0` |
+| `BUG` | Lỗi phát hiện khi kiểm thử (loại Bug) | `BUG MF-03 – Không chặn chuyển giai đoạn khi thiếu trường bắt buộc` |
+
+Commit và tiêu đề Pull Request: **`<Mã Jira> <tên task>`**, ví dụ `CNPMNA-21 DESIGN MF-01 – Đặc tả chi tiết, sơ đồ, thiết kế dữ liệu và test case`. Commit nhỏ trong tuần có thể ghi ngắn hơn nhưng luôn bắt đầu bằng mã Jira.
+
 ---
 
 ## 2. Cài môi trường lần đầu (Windows 10/11)
@@ -171,7 +189,7 @@ odoo-crm-a-academy/
 
 ### 4.1 Lấy mã task trên Jira
 
-Mở Jira → sprint hiện tại → task tên mình, ví dụ `CNPMNA-21 [W2][MF-01] Đặc tả chi tiết + test case`. Ghi lại mã `CNPMNA-21`. Kéo task sang **In Progress**.
+Mở Jira → sprint hiện tại → task tên mình, ví dụ `CNPMNA-21 DESIGN MF-01 – Đặc tả chi tiết, sơ đồ, thiết kế dữ liệu và test case`. Ghi lại mã `CNPMNA-21`. Kéo task sang **In Progress**.
 
 ### 4.2 Cập nhật code mới nhất từ repo gốc
 
@@ -202,7 +220,7 @@ Mỗi commit **bắt buộc** bắt đầu bằng mã Jira:
 ```powershell
 git status
 git add docs/flows/MF-01.md docs/test-cases/MF-01.md docs/images/MF-01
-git commit -m "CNPMNA-21 MF-01: dac ta chi tiet va 10 test case"
+git commit -m "CNPMNA-21 DESIGN MF-01 – Đặc tả chi tiết, sơ đồ, thiết kế dữ liệu và test case"
 ```
 - Không dùng `git add .` nếu chưa xem `git status`. Không được để `.env`, `config/odoo.conf`, file `.db`, file dữ liệu thật trong danh sách.
 - Mỗi commit một ý, mô tả ngắn gọn.
@@ -218,7 +236,7 @@ Lần đầu Git sẽ hỏi đăng nhập GitHub: chọn **Sign in with your bro
 
 Mẫu tin nhắn:
 ```
-[W2][MF-01] Bảo - CNPMNA-21 - Đặc tả chi tiết + test case
+CNPMNA-21 DESIGN MF-01 – Đặc tả chi tiết, sơ đồ, thiết kế dữ liệu và test case (Bảo)
 Link nhánh: https://github.com/<username>/odoo-crm-a-academy/tree/w2-mf01-dac-ta-chi-tiet
 Đã làm:
 - ...
@@ -232,7 +250,7 @@ Chưa làm được / vướng: ...
 
 1. Mở fork của mình trên GitHub → bấm **Compare & pull request** (hoặc tab Pull requests → New pull request).
 2. Kiểm tra: **base repository** = `3110tranminhquan-pixel/odoo-crm-a-academy`, **base** = `main`; **head repository** = fork của mình, **compare** = nhánh vừa push.
-3. Tiêu đề: `CNPMNA-21 [W2][MF-01] Đặc tả chi tiết + test case`.
+3. Tiêu đề: `CNPMNA-21 DESIGN MF-01 – Đặc tả chi tiết, sơ đồ, thiết kế dữ liệu và test case` (đúng tên task, mục 1.6).
 4. Điền mẫu mô tả có sẵn (từ `.github/PULL_REQUEST_TEMPLATE.md`).
 5. Bấm **Create pull request**. Dán link PR vào comment của task Jira, kéo task sang **Review**.
 

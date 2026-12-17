@@ -1,7 +1,7 @@
 ## Thông tin
 
 - **Mã Jira:** CNPMNA-
-- **Tuần / Luồng:** [W?][MF-0?]
+- **Hạng mục / Luồng / Sprint:** (ví dụ DESIGN / MF-01 / Sprint 2)
 - **Người làm:**
 - **Đã gửi group và được chốt:** Có / Chưa được chốt (ghi lý do)
 
