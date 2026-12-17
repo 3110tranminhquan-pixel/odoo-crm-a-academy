@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nhóm quyền chung của add-on. Leader tạo sẵn ở Tuần 1, Mai Hoàng Bảo phụ trách từ Tuần 2.
+     Odoo 19: nhóm quyền dùng privilege_id (model res.groups.privilege), không dùng category_id trực tiếp. -->
+<odoo>
+    <record id="privilege_crm_student" model="res.groups.privilege">
+        <field name="name">CRM Nhóm A</field>
+        <field name="sequence">50</field>
+        <field name="category_id" ref="base.module_category_sales"/>
+    </record>
+
+    <record id="group_crm_care" model="res.groups">
+        <field name="name">Nhân viên chăm sóc</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="privilege_crm_student"/>
+        <field name="implied_ids" eval="[(4, ref('sales_team.group_sale_salesman'))]"/>
+        <field name="comment">Ghi hoạt động, lịch hẹn và ghi chú chăm sóc của đội mình.</field>
+    </record>
+</odoo>

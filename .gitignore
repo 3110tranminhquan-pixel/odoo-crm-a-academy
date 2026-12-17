@@ -1,0 +1,35 @@
+# ===== Bí mật / cấu hình cá nhân =====
+.env
+config/odoo.conf
+
+# ===== Backup / dump / database =====
+backups/*
+!backups/.gitkeep
+*.dump
+*.sql.gz
+*.db
+*.sqlite3
+
+# ===== Dữ liệu AI (không commit dữ liệu gốc) =====
+ai/**/data/raw/
+ai/**/data/processed/
+ai/**/runs/
+*.csv.gz
+# Chỉ commit model nhỏ (< 5 MB) trong ai/service/models, có checksum
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# ===== IDE / OS =====
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+~$*
