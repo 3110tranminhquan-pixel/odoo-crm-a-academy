@@ -19,7 +19,7 @@ Với một lead mới, xác suất người đó đăng ký khóa học là bao
 | Đơn vị mẫu | 1 lead |
 | Target | `Converted` (1 = đăng ký, 0 = không) |
 | Cutoff | Thời điểm chấm điểm; chỉ dùng thông tin có trước kết quả |
-| Cột bị loại (rò rỉ / không dùng được) | `Tags`, `Last Activity`, `Last Notable Activity`, `Lead Quality`, `Lead Profile`, `Asymmetrique Activity Index`, `Asymmetrique Profile Index`, `Asymmetrique Activity Score`, `Asymmetrique Profile Score`, `Prospect ID`, `Lead Number` (chỉ dùng để sắp thứ tự), `Country`, `City` (không ánh xạ được sang bối cảnh Việt Nam) |
+| Cột bị loại (rò rỉ / không dùng được) | `Tags`, `Last Activity`, `Last Notable Activity`, `Lead Quality`, `Lead Profile`, `Asymmetrique Activity Index`, `Asymmetrique Profile Index`, `Asymmetrique Activity Score`, `Asymmetrique Profile Score`, `Prospect ID`, `Lead Number` (chỉ dùng để sắp thứ tự), `Country`, `City` (không ánh xạ được sang bối cảnh Việt Nam), `How did you hear about X Education` (thiếu 80%) – phân nhóm theo G0-A3 |
 | Giá trị "Select" | Coi là thiếu (missing) |
 
 ### 1.3 Feature và ánh xạ sang Odoo
@@ -44,7 +44,8 @@ Nhóm feature **tương tác**: `TotalVisits`, `Total Time Spent on Website`, `P
 ### 1.4 Chia dữ liệu (DATA-03)
 
 - Sắp xếp theo `Lead Number` tăng dần (giả định G0-A2: số lớn hơn = lead đến sau).
-- **Train** 0–70%, **Validation** 70–85% (chọn tham số, calibration, ngưỡng), **Test cuối** 85–100% (chỉ mở 1 lần sau khi khóa cấu hình).
+- **Train** 0–70%, **Validation** 70–85% (chọn tham số, ngưỡng), **Test cuối** 85–100% (chỉ mở 1 lần sau khi khóa cấu hình).
+- Dữ liệu trôi theo thời gian (kiểm tra 17/12: tỷ lệ chuyển đổi theo 10 khoảng 32,7%–45,8%; train 37,9%, val 44,6%, test 35,3%) → calibration **không** học riêng trên validation mà học bằng cross-validation 5-fold bên trong phần train (`CalibratedClassifierCV(cv=5)`); khi chạy cuối, fit lại trên train + val theo cùng cách.
 - **Rolling-origin 3 fold** trên 0–85%: train 0–55% → val 55–65%; train 0–65% → val 65–75%; train 0–75% → val 75–85%. Báo cáo trung bình ± độ lệch.
 - Kiểm tra giả định: vẽ tỷ lệ chuyển đổi theo 10 khoảng `Lead Number` và lưu ảnh `docs/ai/img/ai01_conversion_by_lead_number.png`.
 - Lưu file ID của từng tập (`split_ids.json`) và SHA-256 vào manifest.
@@ -56,7 +57,7 @@ Nhóm feature **tương tác**: `TotalVisits`, `Total Time Spent on Website`, `P
 |---|---|---|
 | Baseline 1 (giống Odoo PLS) | Naive Bayes (`CategoricalNB` trên feature rời rạc hóa) | Odoo tự có Predictive Lead Scoring dạng Naive Bayes |
 | Baseline 2 | Logistic Regression (one-hot + chuẩn hóa) | Model thống kê chuẩn |
-| Đề xuất | `HistGradientBoostingClassifier` + hiệu chỉnh xác suất (isotonic hoặc sigmoid, học trên validation) | Giải thích bằng permutation importance (toàn cục) và đóng góp theo feature cho từng lead |
+| Đề xuất | `HistGradientBoostingClassifier` + hiệu chỉnh xác suất (isotonic hoặc sigmoid, học bằng CV 5-fold trong phần train – xem 1.4) | Giải thích bằng permutation importance (toàn cục) và đóng góp theo feature cho từng lead |
 | Ablation 1 | Đề xuất **bỏ nhóm feature tương tác** | Kiểm tra đóng góp của dữ liệu hành vi |
 | Ablation 2 | Đề xuất **bỏ calibration** | Kiểm tra đóng góp của bước hiệu chỉnh vào ECE/Brier |
 
@@ -65,7 +66,7 @@ Không gian tuning (chỉ trên validation): `learning_rate` ∈ {0.05, 0.1}, `m
 ### 1.6 Metric (Classification – chuẩn AI mục 5)
 
 - Chính: **Macro-F1 ≥ 0,75**; recall từng lớp ≥ 0,60.
-- Phụ: PR-AUC lớp chuyển đổi, ROC-AUC, Brier, **ECE (10 bin đều) ≤ 0,10**, coverage khi abstain.
+- Phụ: PR-AUC lớp chuyển đổi, ROC-AUC, Brier, **ECE (10 bin đều) ≤ 0,10** (báo trên test và trên từng rolling fold, vì có drift), coverage khi abstain.
 - So baseline: Macro-F1 cao hơn baseline mạnh nhất ≥ 5 điểm %, hoặc tiêu chí thay thế G0-A5 (khai báo trước).
 - CI 95%: bootstrap 1.000 lần trên tập test; chênh lệch so baseline dùng paired bootstrap.
 - Slice: `Lead Origin`; 5 `Lead Source` nhiều nhất + "khác"; nghề nghiệp; **lead không có lịch sử** (`TotalVisits` = 0 hoặc thiếu); **nguồn hiếm** (< 50 mẫu, đại diện "đổi nguồn chiến dịch"); hồ sơ thiếu ≥ 30% trường.
