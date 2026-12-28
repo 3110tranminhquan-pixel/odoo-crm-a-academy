@@ -10,7 +10,7 @@ from sklearn.neighbors import NearestNeighbors
 from unidecode import unidecode
 
 OUT = Path(__file__).resolve().parent / "data" / "processed"
-SEED, TOP_K, NO_MATCH_RATE = 42, 50, 0.20
+SEED, TOP_K, NAME_K, NO_MATCH_RATE = 42, 50, 100, 0.20
 
 
 def norm(s):
@@ -41,24 +41,34 @@ def main():
         df = df[~drop]
     df = df.reset_index(drop=True)
 
-    # blocking: tfidf 3-gram ho ten, lay top 50
+    # blocking: tfidf 3-gram ho ten (top 100) + khoa phu cung postcode / cung ngay sinh (G0-A8)
+    # diem = do giong ho ten + 0.2 neu cung postcode + 0.2 neu cung nam sinh, giu top 50
     pairs, stats = [], {}
     for sp in ("train", "val", "test"):
         part = df[df["split"] == sp].reset_index(drop=True)
         vec = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 3))
         X = vec.fit_transform(part["key_text"])
-        k = min(TOP_K + 1, len(part))
+        k = min(NAME_K + 1, len(part))
         nn = NearestNeighbors(n_neighbors=k, metric="cosine").fit(X)
-        dist, idx = nn.kneighbors(X)
+        _, idx = nn.kneighbors(X)
+        pc = part["postcode"].fillna("").astype(str).str.strip()
+        dob = part["date_of_birth"].fillna("").astype(str).str.strip()
+        by_pc = {v: g.tolist() for v, g in part.groupby(pc).groups.items() if v}
+        by_dob = {v: g.tolist() for v, g in part.groupby(dob).groups.items() if v}
         n_pos = n_neg = 0
         for qi in range(len(part)):
-            for rank, (cj, d) in enumerate(zip(idx[qi], dist[qi])):
-                if cj == qi:
-                    continue
+            cand = set(idx[qi]) | set(by_pc.get(pc[qi], [])) | set(by_dob.get(dob[qi], []))
+            cand.discard(qi)
+            cand = np.array(sorted(cand))
+            sim = np.asarray(X[cand] @ X[qi].T.toarray()).ravel()
+            score = sim + 0.2 * (pc.values[cand] == pc[qi]) * (pc[qi] != "") \
+                + 0.2 * (dob.str[:4].values[cand] == dob[qi][:4]) * (dob[qi] != "")
+            for o in np.argsort(-score, kind="stable")[:TOP_K]:
+                cj = cand[o]
                 label = int(part.at[qi, "entity_id"] == part.at[cj, "entity_id"])
                 n_pos += label; n_neg += 1 - label
                 pairs.append({"split": sp, "query_id": part.at[qi, "rec_id"], "cand_id": part.at[cj, "rec_id"],
-                              "block_score": round(1 - float(d), 6), "label": label})
+                              "block_score": round(float(score[o]), 6), "label": label})
         q_with_match = part.groupby("entity_id")["rec_id"].transform("count").gt(1).sum()
         stats[sp] = {"records": len(part), "entities": int(part["entity_id"].nunique()),
                      "contexts": len(part), "contexts_with_match": int(q_with_match),

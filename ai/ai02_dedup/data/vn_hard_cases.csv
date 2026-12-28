@@ -1,0 +1,41 @@
+case_id,query_name,query_email,query_phone,cand_name,cand_email,cand_phone,expected,loai_kho,ghi_chu
+HC01,Nguyễn Thị Thu Hà,thuha.nguyen@example.com,0905123456,Nguyen Thi Thu Ha,thuha.nguyen@example.com,0905123456,dup,co_khong_dau,Gõ lại không dấu trên form web
+HC02,Trần Quốc Bảo,baotq@example.com,0912345678,Tran Quoc Bao,,0912345678,dup,co_khong_dau,Bản không dấu thiếu email
+HC03,Lê Hoàng Phúc,lehoangphuc@example.com,0938765432,LE HOANG PHUC,LEHOANGPHUC@EXAMPLE.COM,0938765432,dup,co_khong_dau,Viết hoa toàn bộ và mất dấu
+HC04,Phạm Ngọc Quỳnh,quynhpham@example.com,,Pham Ngoc Quynh,quynhpham@example.com,0977001122,dup,co_khong_dau,Bản gốc thiếu SĐT; email khớp
+HC05,Đặng Văn Đức,ducdv@example.com,0909888777,Dang Van Duc,,+84 909 888 777,dup,co_khong_dau,Đ thành D và SĐT đổi định dạng +84
+HC06,Võ Thị Yến,yenvo@example.com,0981234567,Vo Thi Yen,yenvo@example.com,,dup,co_khong_dau,Đăng ký lại qua Facebook không để SĐT
+HC07,Huỳnh Tấn Lộc,loc.huynh@example.com,0903456789,Huynh Tan Loc,loc.huynh@example.com,0903456789,dup,co_khong_dau,Khác nhau chỉ ở dấu
+HC08,Bùi Thị Ánh Tuyết,tuyetbui@example.com,0935111222,Bui Thi Anh Tuyet,tuyetbui@example.com,0935 111 222,dup,co_khong_dau,Không dấu và SĐT có khoảng trắng
+HC09,Nguyễn Văn Nam,giadinhnguyen@example.com,0907111222,Nguyễn Thị Lan,giadinhnguyen@example.com,0907333444,not_dup,email_gia_dinh,Vợ chồng dùng chung email gia đình
+HC10,Trần Minh Khang,tranfamily@example.com,0918222333,Trần Minh Khôi,tranfamily@example.com,0918444555,not_dup,email_gia_dinh,Hai anh em tên gần giống nhau dùng chung email
+HC11,Lê Thị Mai,mai.le.hcm@example.com,0932555666,Lê Văn Hùng,mai.le.hcm@example.com,0932777888,not_dup,email_gia_dinh,Bố đăng ký hộ con bằng email của con
+HC12,Phạm Gia Hân,phamgiahan@example.com,0976123123,Phạm Gia Huy,phamgiahan@example.com,0976456456,not_dup,email_gia_dinh,Chị đăng ký cho em trai bằng email của chị
+HC13,Hoàng Thị Ngân,hoangfamily@example.com,,Hoàng Văn Tú,hoangfamily@example.com,0901999000,not_dup,email_gia_dinh,Một bên thiếu SĐT; chỉ chung email
+HC14,Vũ Ngọc Linh,vungoclinh@example.com,0988777666,Vũ Ngọc Lan,vungoclinh@example.com,0988555444,not_dup,email_gia_dinh,Chị em sinh đôi dùng chung email
+HC15,Đỗ Thanh Tâm,dothanhtam@example.com,0909123123,Đỗ Thanh Tâm,dothanhtam@example.com,0939456456,dup,doi_sdt,Đổi SĐT sau khi mất máy
+HC16,Ngô Quốc Hùng,hungnq@example.com,0912000111,Ngô Quốc Hùng,hungnq@example.com,0388000111,dup,doi_sdt,Chuyển từ 091 sang đầu số mới
+HC17,Dương Thị Hà,duongha@example.com,0977222333,Dương Thị Hà,,0965222333,dup,doi_sdt,SĐT khác và bản sau không có email; cùng tên hiếm trong dữ liệu
+HC18,Lý Gia Bảo,lygiabao@example.com,0903333444,Ly Gia Bao,lygiabao@example.com,0866333444,dup,doi_sdt,Đổi SĐT và gõ không dấu
+HC19,Phan Nhật Minh,phannhatminh@example.com,0918777888,Phan Nhật Minh,PHANNHATMINH@EXAMPLE.COM,0789777888,dup,doi_sdt,Đổi SĐT; email viết hoa
+HC20,Hồ Ngọc Trang,trangho@example.com,0935444555,Hồ Ngọc Trang,trangho@example.com,0349444555,dup,doi_sdt,Dùng số thứ hai cho công việc
+HC21,Nguyễn Văn An,an.nguyen88@example.com,0905111000,Nguyễn Văn An,annguyen.hn@example.com,0912999888,not_dup,trung_ten_khac_nguoi,Tên rất phổ biến; email và SĐT đều khác
+HC22,Trần Thị Mai,maitran01@example.com,0938222111,Trần Thị Mai,tranthimai92@example.com,0977888999,not_dup,trung_ten_khac_nguoi,Cùng tên khác người; một ở Q.1 một ở Thủ Đức
+HC23,Lê Văn Hải,levanhai@example.com,0909444333,Le Van Hai,haile.dev@example.com,0903777666,not_dup,trung_ten_khac_nguoi,Trùng tên sau khi bỏ dấu; liên hệ khác hẳn
+HC24,Phạm Minh Tuấn,,0918666555,Phạm Minh Tuấn,,0932111000,not_dup,trung_ten_khac_nguoi,Cả hai không có email; SĐT khác
+HC25,Hoàng Văn Long,hoanglong@example.com,0981000222,Hoàng Văn Long,longhv@example.com,,not_dup,trung_ten_khac_nguoi,Một bên thiếu SĐT; email khác
+HC26,Nguyễn Thị Linh,linhnguyen@example.com,0907555000,Nguyễn Thị Linh,nguyenlinh.sg@example.com,0907555999,not_dup,trung_ten_khac_nguoi,SĐT giống 6 số đầu nhưng khác người
+HC27,Trần Đức Anh,anh.tran@hoangphat.example,0903000123,Trần Đức Minh,minh.tran@hoangphat.example,0903000456,not_dup,cung_cong_ty,Hai đồng nghiệp cùng họ cùng công ty
+HC28,Lê Thị Thảo,thao.le@minhan.example,0912121212,Nguyễn Thị Thảo,thao.nguyen@minhan.example,0919191919,not_dup,cung_cong_ty,Cùng tên Thảo cùng công ty
+HC29,Phạm Văn Bình,binh.pham@sgtech.example,0938383838,Phạm Văn Bình,binh.pham2@sgtech.example,0939393939,not_dup,cung_cong_ty,Trùng họ tên cùng công ty nên email thêm số 2
+HC30,Võ Minh Quân,hr@anphu.example,0901010101,Đặng Thị Hồng,hr@anphu.example,0902020202,not_dup,cung_cong_ty,Phòng nhân sự đăng ký nhiều người bằng email chung
+HC31,Bùi Quốc Việt,viet.bui@tanphat.example,,Bùi Quốc Vinh,vinh.bui@tanphat.example,0977070707,not_dup,cung_cong_ty,Cùng họ cùng công ty; tên chỉ khác 1-2 ký tự
+HC32,Đỗ Thị Hương,daotao@kimlong.example,0944040404,Đỗ Thị Hường,daotao@kimlong.example,0945050505,not_dup,cung_cong_ty,Email phòng đào tạo dùng chung; tên chỉ khác dấu
+HC33,Nguyen Van Toan,toan.nguyen@example.com,0909090909,Nguyễn Văn Toàn,,+84 912 345 000,dup,ket_hop,Không dấu + đổi SĐT; bản sau ghi chú cùng ngày học thử
+HC34,Trần Thị Bích Ngọc,bichngoc@example.com,0918181818,Trần Thị Bích Ngcọ,BICHNGOC@EXAMPLE.COM,+84 918 181 818,dup,ket_hop,Gõ sai tên + SĐT đổi định dạng + email viết hoa
+HC35,Lê Minh Tú,leminhtu@example.com,0932323232,Tú Lê Minh,,0932323232,dup,ket_hop,Nhập ngược họ tên + thiếu email
+HC36,Pham Thi Hoa,phamfamily@example.com,0976767676,Phạm Thị Hòa,phamfamily@example.com,0976868686,not_dup,ket_hop,Không dấu + email gia đình: Hoa và Hòa là hai chị em
+HC37,Ngô Văn Khoa,khoa.ngo@viettien.example,0905050505,Ngo Van Khoa,khoa.ngo2@viettien.example,0906060606,not_dup,ket_hop,Trùng tên không dấu + cùng công ty
+HC38,Hoang Thi Lan,hoanglan@example.com,0988080808,Hoàng Thị Lan,,0388080808,dup,ket_hop,Không dấu + đổi SĐT + bản sau thiếu email
+HC39,Dương Gia Huy,duonggiahuy@example.com,0914141414,Huy Dương Gia,,+84 914 141 414,dup,ket_hop,Nhập ngược họ tên + SĐT đổi định dạng + thiếu email
+HC40,Tran Van Hung,,0903131313,Trần Văn Hùng,hungtran@example.com,0903999888,not_dup,ket_hop,Không dấu + trùng tên phổ biến + không có liên hệ chung

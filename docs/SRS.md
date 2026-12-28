@@ -6,9 +6,9 @@
 |---|---|
 | Môn học | Công nghệ phần mềm – Trường ĐH Giao thông vận tải TP.HCM |
 | Nhóm | Nhóm A |
-| Phiên bản | 0.1 (bản khởi tạo – Tuần 1) |
-| Ngày | 17/12/2026 |
-| Trạng thái | Nháp – chờ chốt G0 |
+| Phiên bản | 0.2 (Tuần 2) |
+| Ngày | 23/12/2026 |
+| Trạng thái | G0 đã chốt (mục 1–3); đang thiết kế chi tiết |
 | Nguồn đề bài | Bộ tài liệu `Odoo/CRM/REQUIREMENTS.md`, `CUSTOMIZATION.md`, `EXAMPLES.md`, `AI_REQUIREMENTS_STANDARD.md`, `CUSTOMIZATION_GUIDE.md` do giảng viên cung cấp (16/12/2026) |
 
 **Thành viên**
@@ -114,21 +114,17 @@ A-Academy nhận khoảng vài trăm lượt đăng ký tư vấn mỗi tháng q
 
 | Mã | Yêu cầu | Luồng | AC | Người phụ trách | Ưu tiên | Trạng thái |
 |---|---|---|---|---|---|---|
-| CRM-FR-01 | Tiếp nhận và phân công lead; lead có nguồn và người chịu trách nhiệm | CRM-MF-01 | CRM-AC-01 | Bảo | Cao | ⬜ Kế hoạch |
-| CRM-FR-02 | Đánh giá lead và tạo cơ hội; cơ hội có nguồn rõ ràng | CRM-MF-02 | CRM-AC-02 | Huy | Cao | ⬜ Kế hoạch |
+| CRM-FR-01 | Tiếp nhận và phân công lead; lead có nguồn và người chịu trách nhiệm | CRM-MF-01 | CRM-AC-01 | Bảo | Cao | 🟨 Đang làm |
+| CRM-FR-02 | Đánh giá lead và tạo cơ hội; cơ hội có nguồn rõ ràng | CRM-MF-02 | CRM-AC-02 | Huy | Cao | 🟨 Đang làm |
 | CRM-FR-03 | Quản lý pipeline và giai đoạn; phản ánh giai đoạn và giá trị hiện hành | CRM-MF-03 | CRM-AC-03 | Linh | Cao | 🟨 Đang làm |
-| CRM-FR-04 | Lập và hoàn thành hoạt động chăm sóc liên kết khách hàng | CRM-MF-04 | CRM-AC-04 | Ngân | Cao | ⬜ Kế hoạch |
+| CRM-FR-04 | Lập và hoàn thành hoạt động chăm sóc liên kết khách hàng | CRM-MF-04 | CRM-AC-04 | Ngân | Cao | 🟨 Đang làm |
 | CRM-FR-05 | Bàn giao cơ hội cho báo giá và hợp nhất hồ sơ | CRM-MF-05 | CRM-AC-05 | Phúc | Cao | 🟨 Đang làm |
-| CRM-FR-06 | Chấm xác suất chuyển đổi lead theo snapshot bằng model tự huấn luyện | CRM-MF-06 | CRM-AC-06 | Quân | Cao | ⬜ Kế hoạch |
-| CRM-FR-07 | Phát hiện lead/khách trùng có sai khác thông tin bằng model tự huấn luyện | CRM-MF-07 | CRM-AC-07 | Quân | Cao | ⬜ Kế hoạch |
+| CRM-FR-06 | Chấm xác suất chuyển đổi lead theo snapshot bằng model tự huấn luyện | CRM-MF-06 | CRM-AC-06 | Quân | Cao | 🟨 Đang làm |
+| CRM-FR-07 | Phát hiện lead/khách trùng có sai khác thông tin bằng model tự huấn luyện | CRM-MF-07 | CRM-AC-07 | Quân | Cao | 🟨 Đang làm |
 
 Ký hiệu trạng thái: ⬜ Kế hoạch · 🟨 Đang làm · ✅ Hoàn thành · ⚠️ Hoàn thành một phần · ❌ Không làm (ghi lý do).
 
-**Quy tắc nghiệp vụ chung**
-
-- BR-01: Kiểm tra trùng theo định danh đã chốt (email chuẩn hóa, số điện thoại chuẩn hóa, mã nguồn); không gộp chỉ vì trùng tên.
-- BR-02: Chốt đăng ký (thắng) phải có căn cứ; không coi là đã có doanh thu hay đã thu tiền.
-- BR-03: Dữ liệu liên hệ và lịch sử khách hàng chỉ hiển thị theo quyền sở hữu/đội.
+**Quy tắc nghiệp vụ:** 30 quy tắc BR-01 → BR-30 (gồm 3 quy tắc chung BR-01 → BR-03 và các quy tắc đã chốt ở G0) ở **mục 10.1**. Thông báo hiển thị cho người dùng (MSG-01 → MSG-22) ở **mục 10.2**.
 
 ### 3.2 CRM-MF-01 – Tiếp nhận và phân công lead (Bảo)
 
@@ -224,7 +220,7 @@ Ký hiệu trạng thái: ⬜ Kế hoạch · 🟨 Đang làm · ✅ Hoàn thàn
 | Đầu vào | Nguồn lead, nghề nghiệp, khóa học quan tâm, mức độ tương tác (số lần truy cập, thời gian trên website, số trang/lượt), độ đầy đủ hồ sơ – **chỉ dữ liệu có trước thời điểm chấm** |
 | Nhãn | Chuyển đổi (đăng ký học) / không chuyển đổi |
 | Dữ liệu train/test | Bộ dữ liệu công khai X Education (9.240 lead thật, cột `Converted`); loại các cột có thông tin sau kết quả (`Tags`, `Last Activity`, `Last Notable Activity`, `Lead Quality`, `Lead Profile`, các cột `Asymmetrique*`) |
-| Chia dữ liệu | Theo thứ tự `Lead Number` (thay cho thời gian, giả định chờ chốt G0): 70% train / 15% validation / 15% test cuối; 3 rolling-origin folds trên phần train+validation |
+| Chia dữ liệu | Theo thứ tự `Lead Number` (thay cho thời gian, đã chốt ở G0-A2): 70% train / 15% validation / 15% test cuối; 3 rolling-origin folds trên phần train+validation |
 | Model | Gradient boosting cho dữ liệu bảng + hiệu chỉnh xác suất (calibration) + giải thích theo feature |
 | Baseline | Naive Bayes; Logistic Regression |
 | Ablation | (1) bỏ nhóm feature tương tác; (2) bỏ bước calibration |
@@ -307,3 +303,74 @@ Danh sách và đề xuất mặc định ở `docs/G0_decisions.md`. Khi chốt
 | Phiên bản | Ngày | Người sửa | Nội dung |
 |---|---|---|---|
 | 0.1 | 17/12/2026 | Trần Minh Quân | Bản khởi tạo từ đề bài, phân công luồng |
+| 0.2 | 23/12/2026 | Trần Minh Quân | Thêm phụ lục 10: 30 quy tắc nghiệp vụ (BR) từ G0 đã chốt, 22 thông báo (MSG) dùng chung khi code và viết test case |
+
+---
+
+## 10. Phụ lục
+
+### 10.1 Quy tắc nghiệp vụ (Business Rules)
+
+Mỗi quy tắc có mã `BR-xx` để đặc tả, test case và code trỏ về. Giá trị có chữ *(tham số)* đọc từ `ir.config_parameter` hoặc dữ liệu cấu hình, không viết cứng trong code (G0).
+
+| Mã | Quy tắc | Luồng | Căn cứ |
+|---|---|---|---|
+| BR-01 | Kiểm tra trùng theo định danh đã chốt (email chuẩn hóa, SĐT chuẩn hóa, mã nguồn); **không** gộp chỉ vì trùng tên | Chung | Đề bài |
+| BR-02 | Chốt đăng ký (thắng) phải có căn cứ; chốt đăng ký không có nghĩa là đã thu học phí | Chung | Đề bài |
+| BR-03 | Dữ liệu liên hệ và lịch sử khách hàng chỉ hiển thị theo quyền sở hữu/đội | Chung | Đề bài, NFR-SEC-01 |
+| BR-04 | Lead mới phải có: tên liên hệ, email **hoặc** SĐT, nguồn, khóa học quan tâm | MF-01 | G0-B1 |
+| BR-05 | Cùng `nguồn + mã nguồn` (`erp_intake_key`) chỉ có đúng 1 lead; gửi lại trả về lead đã có, không tạo mới | MF-01 | G0-B2, AC-01 |
+| BR-06 | Trùng email chuẩn hóa hoặc SĐT chuẩn hóa với lead khác → đánh dấu `need_review`, không tự gộp | MF-01 | G0-B3 |
+| BR-07 | Hạn liên hệ đầu tiên = thời điểm tạo + `first_contact_hours` giờ (tham số, mặc định 24) | MF-01 | G0-B4 |
+| BR-08 | Phân công theo khóa học quan tâm → đội; trong đội xoay vòng (round-robin) | MF-01 | G0-B5 |
+| BR-09 | Chỉ tạo hoạt động liên hệ khi lead đã đánh dấu "Đồng ý cho liên hệ" | MF-01 | G0-B6 |
+| BR-10 | Lead đủ điều kiện khi có: nhu cầu (`erp_need_note`), ngày muốn học, mức phù hợp khác "thấp", email hoặc SĐT | MF-02 | G0-B7 |
+| BR-11 | Loại lead bắt buộc nhập lý do; ghi nhận bằng "Mất" native với lý do "Không phù hợp" | MF-02 | G0-B8 |
+| BR-12 | Chuyển một lead thành cơ hội nhiều lần chỉ tạo đúng 1 khách hàng và 1 cơ hội | MF-02 | AC-02 |
+| BR-13 | Điểm AI chỉ để tham khảo, **không** tự chuyển trạng thái lead | MF-02, MF-06 | RQ-CORE-02 |
+| BR-14 | Pipeline gồm 5 giai đoạn: Mới → Đã tư vấn → Học thử → Báo giá học phí → Chốt đăng ký. Không kéo thả trên kanban; đổi giai đoạn qua wizard "Chuyển giai đoạn" hoặc nút Thắng/Mất | MF-03 | G0-B9, G0-B9b |
+| BR-15 | Điều kiện vào giai đoạn: *Học thử* cần ngày học thử; *Báo giá học phí* cần doanh thu dự kiến > 0; *Chốt đăng ký* cần căn cứ chốt | MF-03 | G0-B10 |
+| BR-16 | Khi đổi giai đoạn, nếu hồ sơ đã bị người khác sửa sau lúc mở (`erp_version` khác) → từ chối và báo xung đột, không ghi đè | MF-03 | RQ-CORE-03, NFR-INT-02 |
+| BR-17 | Đánh dấu Mất bắt buộc chọn 1 trong 6 lý do: Học phí cao; Chọn trung tâm khác; Lịch học không phù hợp; Không liên lạc được; Chưa có nhu cầu; Không phù hợp | MF-03 | G0-B11 |
+| BR-18 | Người có quyền sửa cơ hội được mở lại cơ hội đã đóng, bắt buộc nhập lý do, giữ nguyên lịch sử cũ | MF-03 | G0-B12 |
+| BR-19 | Hoạt động "Gọi tư vấn" và "Hẹn học thử" phải ghi kết quả trước khi đánh dấu hoàn thành | MF-04 | G0-B13 |
+| BR-20 | Không tự đánh dấu hoàn thành hoạt động chỉ vì đã đến hạn nhắc | MF-04 | AC-04 |
+| BR-21 | Lead quá hạn liên hệ đầu tiên mà chưa có hoạt động nào hoàn thành → nhắc người phụ trách, mỗi ngày tối đa 1 lần; chạy lại cron không tạo thêm nhắc | MF-04 | G0-B14, RQ-CORE-04 |
+| BR-22 | Ghi chú riêng chỉ thành viên cùng đội (`team_id`) và Quản lý đọc được | MF-04 | G0-B15 |
+| BR-23 | Chỉ bàn giao báo giá khi có khách hàng, khóa học **đang bán** (`sale_ok = True`) và doanh thu dự kiến > 0 | MF-05 | G0-B16 |
+| BR-24 | Bàn giao lại cùng cơ hội không tạo thêm báo giá hoặc khách hàng | MF-05 | AC-05 |
+| BR-25 | Nhân viên được gộp lead của mình; nếu ≥ 2 hồ sơ có báo giá chưa hủy thì chỉ Quản lý được gộp | MF-05 | G0-B17 |
+| BR-26 | Gộp hồ sơ phải qua màn hình xem trước; sau khi gộp, hoạt động và báo giá vẫn trỏ đúng khách hàng | MF-05 | RQ-CORE-05 |
+| BR-27 | Gộp khách hàng (`res.partner`) dùng wizard native "Merge Contacts", chỉ Quản lý | MF-05 | G0-B18 |
+| BR-28 | AI-01 không trả điểm (abstain) khi độ tin cậy < 0,6 hoặc thiếu > 30% feature (tham số) | MF-06 | G0-A10 |
+| BR-29 | AI-02 chỉ gợi ý hồ sơ người dùng được phép xem; điểm cao nhất < ngưỡng (tham số) → "không có trùng"; không tự gộp hay xóa | MF-07 | G0-A10, mục 4.2 |
+| BR-30 | Thao tác nhạy cảm (loại lead, đổi giai đoạn, mở lại, gộp, duyệt/từ chối đề xuất AI) lưu người làm, thời điểm, giá trị trước/sau và lý do | Chung | NFR-AUD-01 |
+
+### 10.2 Danh sách thông báo (Application Messages)
+
+Quy ước: nội dung tiếng Việt, nói rõ người dùng cần làm gì tiếp (NFR-USE-01). Trong code dùng `_("...")` với **đúng** nội dung trong bảng; `{...}` là giá trị điền vào lúc chạy. Cột "Kết quả mong đợi" của test case ghi mã MSG tương ứng.
+
+| Mã | Loại | Ngữ cảnh | Nội dung | BR |
+|---|---|---|---|---|
+| MSG-01 | Lỗi khi lưu (ValidationError) | Lưu lead thiếu trường bắt buộc | Thiếu thông tin bắt buộc: {danh_sach_truong}. Vui lòng bổ sung trước khi lưu. | BR-04 |
+| MSG-02 | Thông báo (thông tin) | Gửi lại lead cùng nguồn và mã nguồn | Lead từ nguồn {nguon}, mã {ma_nguon} đã có trong hệ thống ({ten_lead}). Không tạo thêm bản mới. | BR-05 |
+| MSG-03 | Dải cảnh báo trên form (vàng) | Lead có dấu hiệu trùng | Lead này có thể trùng với {so_luong} hồ sơ khác (cùng email hoặc SĐT). Vui lòng kiểm tra trước khi xử lý. | BR-06 |
+| MSG-04 | Hộp lỗi (UserError) | Tạo hoạt động liên hệ khi chưa có consent | Khách chưa đồng ý cho liên hệ. Vui lòng xác nhận "Đồng ý cho liên hệ" trước khi tạo hoạt động. | BR-09 |
+| MSG-05 | Hộp lỗi (UserError) | Bấm "Đủ điều kiện" khi còn thiếu tiêu chí | Lead chưa đủ điều kiện, còn thiếu: {danh_sach}. | BR-10 |
+| MSG-06 | Lỗi trong wizard | Loại lead không nhập lý do | Vui lòng nhập lý do loại lead. | BR-11 |
+| MSG-07 | Thông báo (thông tin) | Bấm chuyển thành cơ hội lần thứ hai | Lead này đã được chuyển thành cơ hội {ten_co_hoi}. Không tạo thêm cơ hội mới. | BR-12 |
+| MSG-08 | Hộp lỗi (UserError) | Chuyển giai đoạn khi chưa đủ điều kiện | Không thể chuyển sang giai đoạn "{giai_doan}": {dieu_kien_thieu}. | BR-15 |
+| MSG-09 | Hộp lỗi (UserError) | Xung đột phiên bản khi đổi giai đoạn | Cơ hội vừa được {nguoi_sua} cập nhật lúc {thoi_gian}. Vui lòng tải lại trang rồi thao tác lại. | BR-16 |
+| MSG-10 | Lỗi trong wizard | Đánh dấu Mất không chọn lý do | Vui lòng chọn lý do mất. | BR-17 |
+| MSG-11 | Lỗi trong wizard | Mở lại cơ hội không nhập lý do | Vui lòng nhập lý do mở lại cơ hội. | BR-18 |
+| MSG-12 | Hộp lỗi (UserError) | Hoàn thành hoạt động chưa ghi kết quả | Hoạt động "{loai_hoat_dong}" phải ghi kết quả trước khi đánh dấu hoàn thành. | BR-19 |
+| MSG-13 | Hoạt động nhắc việc (cron) | Lead quá hạn liên hệ đầu tiên | Lead {ten_lead} đã quá hạn liên hệ đầu tiên ({han}). Vui lòng liên hệ khách. | BR-21 |
+| MSG-14 | Hộp lỗi (UserError) | Bàn giao báo giá khi chưa đủ điều kiện | Chưa thể bàn giao báo giá: {dieu_kien_thieu}. | BR-23 |
+| MSG-15 | Thông báo (thông tin) | Bàn giao lại cơ hội đã có báo giá | Cơ hội đã có báo giá {so_bao_gia}. Hệ thống mở báo giá hiện có, không tạo mới. | BR-24 |
+| MSG-16 | Lỗi quyền (AccessError) | Nhân viên gộp hồ sơ đã có báo giá | Chỉ Quản lý kinh doanh được gộp các hồ sơ đã có báo giá chưa hủy. | BR-25 |
+| MSG-17 | Lỗi quyền (AccessError) | Thao tác ngoài phạm vi quyền | Bạn không có quyền thực hiện thao tác này trên hồ sơ "{ten_ho_so}". | BR-03 |
+| MSG-18 | Thông báo (thành công) | Gộp hồ sơ xong | Đã gộp {so_luong} hồ sơ vào "{ho_so_giu_lai}". Hoạt động và báo giá đã được chuyển sang. | BR-26 |
+| MSG-19 | Ghi chú trên ô điểm AI | AI-01 abstain | Chưa đủ dữ liệu để chấm điểm (độ tin cậy thấp hoặc thiếu nhiều thông tin). | BR-28 |
+| MSG-20 | Ghi chú trong màn hình gợi ý trùng | AI-02 không có ứng viên vượt ngưỡng | Không tìm thấy hồ sơ nghi trùng. | BR-29 |
+| MSG-21 | Thông báo (cảnh báo) | Dịch vụ AI không phản hồi / quá thời gian | Dịch vụ AI tạm thời không phản hồi. Yêu cầu sẽ được chạy lại sau; bạn vẫn xử lý lead bình thường. | NFR-PERF-02 |
+| MSG-22 | Hộp lỗi (UserError) | Duyệt đề xuất AI đã hết hiệu lực | Đề xuất AI này đã hết hiệu lực vì dữ liệu lead đã thay đổi. Vui lòng chấm lại. | BR-30 |
