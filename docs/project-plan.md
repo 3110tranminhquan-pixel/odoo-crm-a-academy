@@ -151,7 +151,7 @@ Sprint dài 1 tuần, từ thứ Tư đến thứ Ba (G0-T1).
 | S8 | 03/02 – 04/02/2027 | Kiểm tra từ clone sạch, slide, demo, nghiệm thu | 14 | |
 | **Tổng** | | | **112** | |
 
-Cột "Thực tế" do nhóm trưởng ước tính khi đóng sprint, nhóm không bấm giờ từng việc. Sprint 1 và Sprint 2: mỗi thành viên khoảng 2 giờ, Leader khoảng 4 giờ, có AI hỗ trợ. Khối lượng dự kiến chia đều mỗi tuần. Sprint 3–5 khó nhất vì có 7 hạng mục Complex: phân quyền, chuyển giai đoạn, hợp nhất hồ sơ, model AI và dịch vụ AI. Sprint 8 chỉ có 2 ngày do trùng Tết (G0-T5), nên phần slide và demo cần chuẩn bị từ cuối Sprint 7.
+Khối lượng dự kiến chia đều mỗi tuần. Sprint 3–5 khó nhất vì có 7 hạng mục Complex: phân quyền, chuyển giai đoạn, hợp nhất hồ sơ, model AI và dịch vụ AI. Sprint 8 chỉ có 2 ngày do trùng Tết (G0-T5), nên phần slide và demo cần chuẩn bị từ cuối Sprint 7.
 
 #### 1.2.4 Phân bổ theo thành viên
 
@@ -176,7 +176,7 @@ Cột "Thực tế" do nhóm trưởng ước tính khi đóng sprint, nhóm kh�
 
 #### 1.2.6 Theo dõi ước lượng
 
-- Mỗi task Jira ghi ước lượng (Original Estimate) theo bảng 1.2.2; cuối sprint nhóm trưởng ước tính giờ thực tế vào bảng 1.2.3 và so sánh.
+- Mỗi task Jira ghi ước lượng (Original Estimate) theo bảng 1.2.2; cuối sprint điền giờ thực tế vào bảng 1.2.3 và so sánh.
 - Nếu một hạng mục vượt quá 50% so với ước lượng thì báo Leader ngay để chia lại việc hoặc chuyển phần chưa xong sang sprint sau.
 
 ### 1.3 Mục tiêu dự án (Project Objectives)

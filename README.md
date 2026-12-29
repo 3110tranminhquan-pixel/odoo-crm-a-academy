@@ -51,8 +51,8 @@ Cập nhật: 29/12/2026 (hết Tuần 2)
 | MF-03 Pipeline và giai đoạn | ✅ | ✅ | ⬜ | ⬜ | Code từ Tuần 3 |
 | MF-04 Hoạt động chăm sóc | ✅ | ✅ | ⬜ | ⬜ | Code từ Tuần 3 |
 | MF-05 Bàn giao báo giá và hợp nhất | ✅ | ✅ | ⬜ | ⬜ | Code từ Tuần 3 |
-| MF-06 AI-01 Chấm xác suất chuyển đổi | ⚠️ | ⬜ | 🟨 | ⬜ | Đã kiểm tra dữ liệu, chạy 2 baseline, khóa protocol |
-| MF-07 AI-02 Phát hiện trùng | ⚠️ | ⬜ | 🟨 | ⬜ | Đã tạo dữ liệu cặp, khóa protocol |
+| MF-06 AI-01 Chấm xác suất chuyển đổi | ✅ | ✅ | 🟨 | ⬜ | Đã kiểm tra dữ liệu, chạy 2 baseline, khóa protocol |
+| MF-07 AI-02 Phát hiện trùng | ✅ | ✅ | 🟨 | ⬜ | Đã tạo dữ liệu cặp, khóa protocol |
 
 ⬜ chưa làm · 🟨 đang làm · ✅ xong · ⚠️ xong một phần (Leader cập nhật mỗi thứ Ba)
 
