@@ -72,6 +72,7 @@ Sprint 1 tuần, bắt đầu thứ Tư, hạn nộp 23:59 Chủ nhật. Lịch 
 
 | Tài liệu | Nội dung |
 |---|---|
+| [`docs/project-plan.md`](docs/project-plan.md) | Kế hoạch quản lý dự án: phạm vi, giờ làm dự kiến, rủi ro, phân công |
 | [`docs/SRS.md`](docs/SRS.md) | Đặc tả yêu cầu phần mềm |
 | [`docs/architecture.md`](docs/architecture.md) | Kiến trúc, thiết kế field/model, người phụ trách từng file |
 | [`docs/G0_decisions.md`](docs/G0_decisions.md) | Các quyết định cần chốt trước khi code/train |
@@ -80,7 +81,7 @@ Sprint 1 tuần, bắt đầu thứ Tư, hạn nộp 23:59 Chủ nhật. Lịch 
 | [`docs/flows/`](docs/flows) | Phân tích và thiết kế từng luồng MF-01 → MF-07 |
 | [`docs/test-cases/`](docs/test-cases) | Test case thủ công |
 | [`docs/ai/`](docs/ai) | Protocol thực nghiệm, manifest dữ liệu, model card, 30 ca tích hợp, bằng chứng chạy nội bộ |
-| [`docs/reports/weekly/`](docs/reports/weekly) | Báo cáo tiến độ mỗi tuần |
+| **Báo cáo tuần** | [Tuần 1](docs/reports/weekly/W01.md) · [Tuần 2](docs/reports/weekly/W02.md) |
 | [`docs/deployment-guide.md`](docs/deployment-guide.md) | Hướng dẫn triển khai |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Quy tắc nhóm, Git, code Odoo 19 |
 
